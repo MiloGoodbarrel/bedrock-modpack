@@ -11,7 +11,7 @@ ConnorIGL on YouTube. This is an independent rebuild for Bedrock. No code or ass
 Works on Windows, Xbox, PlayStation, Switch, mobile and Realms. **No experimental toggles needed.**
 Requires Minecraft Bedrock **1.21.90 or newer**.
 
-> **Status:** early development (v0.31.3). Every feature below is written, but none of it has been playtested
+> **Status:** early development (v0.33.0). Every feature below is written, but none of it has been playtested
 > in game yet, so expect bugs. Please report anything that shows up in the Content Log (Settings → Creator).
 
 ## How to play
@@ -189,6 +189,11 @@ disguises and bots always have it done automatically. Every answer is saved in t
 - **Teleport (seekers):** from the menu, teleport to a teammate, to a **map square**, to typed-in
   coordinates, or back to the start point. You can do this once a minute, but not into ruled-out (dark)
   areas and not while a challenge is running. Far-away chunks load in while you float down.
+  - **Camera flight:** when you pick a destination, your camera pulls up above you in three steps, glides
+    across the map to the destination, then drops back down in three steps to your new spot (about 5–7
+    seconds, with whoosh sounds; your controls are locked meanwhile). Everyone gets a chat message as you
+    leave. If the round ends mid-flight you stay where you were. Turn it off with `teleportAnimation: false`
+    in config.js.
   - **Map squares** stand in for the Java mod's click-the-map teleport. The menu map has row letters on
     the right (A is the north edge) and columns numbered 1–15 from the west edge. Pick a square like C7 and
     you land in its middle, or the nearest spot in that square that isn't ruled out.

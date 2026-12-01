@@ -55,6 +55,11 @@ export const CONFIG = {
   // Seekers can teleport (menu → Teleport) once per this many seconds, never into ruled-out areas or during a
   // challenge.
   teleportCooldownSeconds: 60,
+  // Seeker teleports fly the camera up over the map and down at the destination (about 5-7 seconds, controls
+  // locked meanwhile). false = teleport instantly. Vanilla sounds for each camera step and the landing.
+  teleportAnimation: true,
+  teleportWhooshSound: "mob.phantom.swoop",
+  teleportArriveSound: "mob.endermen.portal",
   // Scripted world border around the play area: players who cross it are put back inside, and particles
   // show the edge when someone is within borderWarnDistance of it.
   border: true,

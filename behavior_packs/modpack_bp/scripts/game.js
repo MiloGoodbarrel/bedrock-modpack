@@ -14,6 +14,7 @@ import * as powerups from "./powerups.js";
 import * as terrain from "./terrain.js";
 import * as skylines from "./skylines.js";
 import * as watch from "./challengewatch.js";
+import * as teleportfx from "./teleportfx.js";
 import { roundScore, rankings as rankScores } from "./scoring.js";
 import { challengeById } from "./challenges.js";
 
@@ -485,6 +486,7 @@ function confiscateCompasses() {
 
 /** Called when a player (re)joins the world. */
 export function onPlayerSpawn(player) {
+  teleportfx.restore(player); // left mid-teleport: give them their own camera and controls back
   giveMenuItem(player);
   if (isHider(player)) hideNameTag(player);
   else restoreNameTag(player);
@@ -936,6 +938,7 @@ export function canTeleport(player) {
   if (state.phase !== "seeking") return "Teleporting opens once the hider locks in.";
   if (!isSeeker(player)) return "Only seekers can teleport.";
   if (state.challenge) return "No teleporting while a challenge is running.";
+  if (teleportfx.isFlying(player)) return "You're already teleporting.";
   const left = state.tp?.[player.id] ?? 0;
   if (left > 0) return `Next teleport in ${fmt(left)}.`;
   return undefined;
@@ -1011,12 +1014,21 @@ function destinationProblem(x, z) {
   return undefined;
 }
 
-function startTeleport(player, x, z, label) {
+/**
+ * Every seeker teleport ends here: starts the cooldown, then flies the camera over to x/z while `move()` does
+ * the real teleport (see teleportfx.js). The flight stops, without moving them, if the round ends first.
+ */
+function flyTeleport(player, x, z, label, move) {
   state.tp ??= {};
   state.tp[player.id] = CONFIG.teleportCooldownSeconds;
   save();
-  surfaceTeleport(player, x, z);
-  broadcast(`§7${player.name} teleported to ${label}.`);
+  broadcast(`§7${player.name} is teleporting to ${label}.`);
+  const round = roundKey();
+  teleportfx.fly(player, { x, z }, move, { stillValid: () => roundKey() === round && state.phase === "seeking" });
+}
+
+function startTeleport(player, x, z, label) {
+  flyTeleport(player, x, z, label, () => surfaceTeleport(player, x, z));
 }
 
 /** Seeker teleports to x/z (block coordinates; they land in the middle of that block). */
@@ -1053,13 +1065,12 @@ export function teleportToTeammate(player, targetId) {
     const l = person.location;
     const problem = destinationProblem(l.x, l.z);
     if (problem) return tell(player, `§c${person.name} is somewhere you can't teleport to. ${problem}`);
-    state.tp ??= {};
-    state.tp[player.id] = CONFIG.teleportCooldownSeconds;
-    save();
-    try {
-      player.teleport(l, { dimension: person.dimension });
-    } catch {}
-    return broadcast(`§7${player.name} teleported to ${person.name}.`);
+    const dimension = person.dimension;
+    return flyTeleport(player, l.x, l.z, person.name, () => {
+      try {
+        player.teleport(l, { dimension });
+      } catch {}
+    });
   }
   const bot = bots.seekerList().find((b) => b.id === targetId);
   if (bot) {
