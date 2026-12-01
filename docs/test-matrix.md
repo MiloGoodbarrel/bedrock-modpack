@@ -111,6 +111,15 @@ For each: confirm it completes when a seeker really does it, and does NOT comple
       them stays bright; the border pushes you back to the ground (not onto the slabs).
 - [ ] Teleport to a teammate / map square / coordinates / start point; ruled-out destinations are refused;
       a delayed (floating) teleport doesn't land after the round changed.
+- [ ] Camera flight on every kind of teleport: pulls up in three steps, glides over, drops in three steps and
+      ends back in first person facing the same way; whoosh sounds are audible up in the sky; you can't move
+      or look around during it, and can afterwards.
+- [ ] Far teleport (map square on the other side): the destination has loaded by the time the camera lands;
+      a floating landing still ends on the ground.
+- [ ] Hider found mid-flight: the flight stops, you're not moved, camera and controls come back.
+- [ ] Leave the world mid-flight and rejoin: normal camera and controls.
+- [ ] Opening the menu mid-flight and teleporting again: refused ("already teleporting").
+- [ ] Third-person view (F5) before teleporting: the flight still ends cleanly.
 - [ ] Locator bar: the hider sees seekers; seekers don't see the hider. (Mob head trick: needs confirming.)
 - [ ] Compasses are taken from seekers during a round.
 

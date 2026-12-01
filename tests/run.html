@@ -26,6 +26,12 @@
     }
   }
   await suite("geometry", async () => (await import("./geometry.test.js")).runGeometryTests(await import(S + "geometry.js")));
+  await suite("teleport camera flight (mock world)", async () =>
+    (await import("./teleportfx.test.js")).runTeleportFxTests({
+      fx: await import(S + "teleportfx.js"),
+      mc: await import("./mocks/minecraft-server.js"),
+      config: (await import(S + "config.js")).CONFIG,
+    }));
   await suite("hand", async () => (await import("./hand.test.js")).runHandTests(await import(S + "hand.js")));
   await suite("trackers", async () => (await import("./trackers.test.js")).runTrackerTests(await import(S + "trackers.js")));
   await suite("exposure", async () => (await import("./exposure.test.js")).runExposureTests(await import(S + "exposure.js")));

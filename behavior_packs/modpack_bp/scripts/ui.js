@@ -319,7 +319,8 @@ function howToPlay(player) {
       "this to keeping them in view for a second, or hitting only).",
     `Seekers can teleport from the menu once every ${game.fmt(CONFIG.teleportCooldownSeconds)}, ` +
       "to a teammate, a map square (like C7: row letters are on the right of the map) or coordinates, but not " +
-      "into ruled-out areas or during a challenge.",
+      "into ruled-out areas or during a challenge. The camera flies up over the map and back down at the " +
+      "destination.",
     "The hider sees every seeker's direction and distance above their hotbar.",
     "",
     "§lThe map§r",

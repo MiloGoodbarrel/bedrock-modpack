@@ -5,16 +5,33 @@
 export const GameMode = { Creative: "Creative", Survival: "Survival", Spectator: "Spectator", Adventure: "Adventure" };
 export const ItemLockMode = { inventory: "inventory", slot: "slot", none: "none" };
 export const DisplaySlotId = { Sidebar: "Sidebar" };
-export const InputPermissionCategory = { Movement: 0 };
+export const InputPermissionCategory = { Camera: 1, Movement: 2 };
+export const EasingType = { InSine: "InSine", OutSine: "OutSine", InOutSine: "InOutSine" };
 
 export const system = {
   currentTick: 0,
   run: (fn) => fn(),
-  runTimeout: () => 0,
+  // Delayed callbacks are queued, never run on their own; a test can run them with flushTimeouts().
+  pending: [],
+  runTimeout: (fn, ticks = 1) => {
+    system.pending.push({ fn, ticks });
+    return system.pending.length;
+  },
   runInterval: () => 0,
   clearRun: () => {},
   afterEvents: { scriptEventReceive: { subscribe() {} } },
 };
+
+/** Runs queued runTimeout callbacks (including ones they queue) until none are left or `limit` have run. */
+export function flushTimeouts(limit = 1000) {
+  let ran = 0;
+  while (system.pending.length && ran < limit) {
+    const { fn } = system.pending.shift();
+    fn();
+    ran++;
+  }
+  return ran;
+}
 
 export class BlockPermutation {
   constructor(id, states = {}) {

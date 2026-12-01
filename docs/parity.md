@@ -50,6 +50,7 @@ not confirmed) · **Bedrock adaptation** (same idea, different mechanism because
 | Fresh map every hider's round | original extension | **Intentional**: deletes players' maps each round, by owner's request (`giveMaps` in config.js) |
 | Terrain on the map | Bedrock adaptation | Background scan; reference map shows biomes |
 | Clickable map teleport | Bedrock adaptation | Coordinates/teammate/start point via menu, same validation on every path |
+| Teleport camera flight | original extension | Owner's request, inspired by the Grand Teleport mod's idea (none of its code or sounds): free camera pulls up in three steps, glides to the destination, drops back down; vanilla sounds; controls locked; `teleportAnimation` turns it off (`teleportfx.js`, tested) |
 | Sky outline/fill at build height | original extension | Only places into air; only removes its own block types at that height; stale chunks tracked and cleaned |
 
 ## Cards
